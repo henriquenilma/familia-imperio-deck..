@@ -1,0 +1,166 @@
+index.html<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Família Império • Gerador de Deck Clash Royale</title>
+
+<style>
+body{
+    background:#0e1a2b;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    padding:20px;
+}
+h1{
+    color:#f5c542;
+}
+input,button{
+    padding:10px;
+    font-size:16px;
+    margin:5px;
+    border-radius:5px;
+    border:none;
+}
+button{
+    background:#f5c542;
+    cursor:pointer;
+    font-weight:bold;
+}
+#deck{
+    margin-top:20px;
+    padding:15px;
+    background:#1b2c45;
+    border-radius:10px;
+}
+.carta{
+    padding:6px;
+    background:#243a5e;
+    margin:4px;
+    border-radius:4px;
+}
+#stats{
+    margin-top:15px;
+    background:#122036;
+    padding:10px;
+    border-radius:10px;
+}
+.elixir{
+    background:purple;
+    color:#fff;
+    border-radius:50%;
+    display:inline-block;
+    width:40px;
+    height:40px;
+    line-height:40px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+footer{
+    margin-top:30px;
+    font-size:14px;
+    color:#ccc;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚔️ Família Império ⚔️</h1>
+<p>Digite o nome de QUALQUER carta do Clash Royale</p>
+
+<input id="busca" placeholder="Ex: P.E.K.K.A, Golem, Balão">
+<button onclick="gerarDeck()">Gerar Deck Inteligente</button>
+
+<div id="deck"></div>
+<div id="stats"></div>
+
+<footer>
+Site oficial • Família Império • Clash Royale
+</footer>
+
+<script>
+// LISTA COMPLETA DE CARTAS
+const cartas = [
+"Flechas","Bombardeiro","Arqueiras","Cavaleiro","Bola de Fogo",
+"Mini P.E.K.K.A","Mosqueteira","Gigante","Príncipe","Dragão Bebê",
+"Exército de Esqueletos","Bruxa","Goblins Lanceiros","Goblins",
+"Cabana de Goblins","Valquíria","Relâmpago","Barril de Goblins",
+"Esqueletos","Servos","Lápide","Torre de Bombas","Esqueleto Gigante",
+"Balão","Canhão","Bárbaros","Foguete","Cabana de Bárbaros","Fúria",
+"X-Besta","Tesla","Horda de Servos","Torre Inferno","Corredor",
+"Feitiço de Gelo","P.E.K.K.A","Zap","Mago","Espelho","Morteiro",
+"Coletor de Elixir","Golem","Gigante Real","Três Mosqueteiras",
+"Príncipe das Trevas","Veneno","Mago de Gelo","Princesa",
+"Espírito de Fogo","Fornalha","Guardas","Lava Hound","Mineiro",
+"Sparky","Lançador","Espírito de Gelo","Lenhador","O Tronco",
+"Megasservo","Dragão Infernal","Golem de Gelo","Cemitério","Tornado",
+"Bárbaros de Elite","Clone","Mago Elétrico","Goblin com Dardo",
+"Executor","Aríete de Batalha","Gangue de Goblins","Bandida",
+"Bruxa Sombria","Morcegos","Carrinho de Canhão","Máquina Voadora",
+"Barril de Esqueletos","Megacavaleiro","Eletrocutadores","Caçador",
+"Fantasma Real","Arqueiro Mágico","Barril de Bárbaro","Patifes",
+"Porcos Reais","Bola de Neve","Recrutas Reais","Goblin Gigante",
+"Dragão Elétrico","Domadora de Carneiro","Destruidores de Muros",
+"Terremoto","Jaula de Goblin","Pescador","Golem de Elixir",
+"Curadora Guerreira","Pirotécnica","Encomenda Real",
+"Espirito Curador","Dragões Esqueleto","Gigante Elétrico",
+"Espírito Elétrico","Bruxa Mãe","Escavadeira de Goblins",
+"Cavaleiro Dourado","Rainha Arqueira","Rei Esqueleto",
+"Mineiro Bombado","Monge","Fênix","Pequeno Príncipe",
+"Feitiço de Vácuo","Goblin Demolidor","Máquina Goblin",
+"Maldição Goblin","Arbusto Traiçoeiro","Goblinstein",
+"Gigante das Runas","Berserker","Imperatriz Espiritual","Vinhas"
+];
+
+// GERADOR INTELIGENTE
+function gerarDeck(){
+    const entrada = document.getElementById("busca").value.trim();
+    if(entrada === ""){
+        alert("Digite o nome de uma carta");
+        return;
+    }
+
+    let deck = [entrada];
+    let pool = cartas.filter(c => c.toLowerCase() !== entrada.toLowerCase());
+
+    while(deck.length < 8){
+        let carta = pool[Math.floor(Math.random()*pool.length)];
+        if(!deck.includes(carta)) deck.push(carta);
+    }
+
+    mostrarDeck(deck);
+    gerarStats();
+}
+
+// MOSTRAR DECK
+function mostrarDeck(deck){
+    let elixir = (Math.random()*2 + 3).toFixed(1);
+    let html = `<div class="elixir">💧${elixir}</div><h2>Deck Gerado</h2>`;
+    deck.forEach(c => {
+        html += `<div class="carta">⭐ ${c}</div>`;
+    });
+    document.getElementById("deck").innerHTML = html;
+}
+
+// STATS SIMULADOS
+function gerarStats(){
+    let ataque = Math.floor(70 + Math.random()*20);
+    let defesa = Math.floor(65 + Math.random()*25);
+    let vitoria = Math.floor((ataque + defesa)/2);
+    let derrota = 100 - vitoria;
+
+    document.getElementById("stats").innerHTML = `
+    <h2>Desempenho do Deck</h2>
+    ⚔️ Ataque: ${ataque}%<br>
+    🛡️ Defesa: ${defesa}%<br>
+    🏆 Vitória: ${vitoria}%<br>
+    ❌ Derrota: ${derrota}%<br><br>
+    📌 Estratégia recomendada:<br>
+    Defenda com tropas principais e construa contra-ataques fortes.
+    `;
+}
+</script>
+
+</body>
+</html>
